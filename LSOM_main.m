@@ -110,3 +110,13 @@ function ds=lunarRHS(t,s,mu,R,J,C,w,muE,D)
  ap=B*(mu*R^2*(g/r^5-5*Q*u/r^7));
  ds=twoBody(s,mu)+[zeros(3,1);ap+third(p,B*[D;0;0],muE)];
 end
+
+%Find RAAN and True Anomaly
+%Moon position at arrival, 19 Dec 2026 23:33:45.360 UTC (ICRF), from lunar ephemeris
+alphaM=deg2rad(27.5202); %Right ascension
+deltaM=deg2rad(16.4499); %Declination
+dMoon=373098.7; %Earth-Moon distance at arrival [km]
+uM=asin(sin(deltaM)/sin(iE)); %Argument of latitude of Moon direction
+RAANstk=mod(rad2deg(alphaM-atan2(sin(uM)*cos(iE),cos(uM))),360);
+TAstk=mod(rad2deg(uM)+180,360); %TLI point opposite Moon at arrival
+fprintf('STK initial state: RAAN %.3f deg, TA %.3f deg\n',RAANstk,TAstk);
